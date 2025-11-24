@@ -1,9 +1,8 @@
-# Script using outdated doc signature (intentional error)
-from auth import login  # relative import when run from src directory
+"""Deprecated script kept for backward reference.
 
-# Developer followed outdated docs and passes username + password
-try:
-    token = login("alice", "password123")  # This will raise TypeError
-    print("Token:", token)
-except Exception as e:
-    print("[ERROR]", type(e).__name__, str(e))
+This file acknowledges the historical name `reproduce_error.py`. Use
+`src/reproduce_outdated_error.py` if you need to reproduce the outdated
+`login(username, password)` scenario.
+"""
+
+print("This file is deprecated. Run `src/reproduce_outdated_error.py` to reproduce the outdated login signature error.")

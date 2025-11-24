@@ -44,3 +44,10 @@ TypeError: login() takes 1 positional argument but 2 were given
 ```
 
 This mismatch between documentation and implementation is a concrete "Outdated docs" error case that can be fed to an agent for debugging or evaluation.
+
+Note: For compatibility, the codebase provides a small, deprecated wrapper `login_legacy(username, password)` which:
+- emits a DeprecationWarning,
+- accepts an email-like `username` (if it contains `@`), and
+- otherwise raises a `ValueError` explaining the API change.
+
+The canonical usage remains `login(email: str)`.
