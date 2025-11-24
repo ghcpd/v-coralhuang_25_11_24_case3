@@ -14,3 +14,15 @@ def test_login_with_username_password_outdated():
 def test_login_with_email_new_signature():
     token = login("alice@example.com")
     assert token.startswith("token-for-alice@example.com")
+
+def test_login_legacy_wrapper_deprecation():
+    import warnings
+    from src.auth import login_legacy
+
+    # Ensure the legacy wrapper emits a DeprecationWarning and returns a usable token
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always", DeprecationWarning)
+        token = login_legacy("alice", "password123")
+        assert any(isinstance(ws.message, DeprecationWarning) for ws in w)
+
+    assert token == "token-for-alice@example.com"
