@@ -1,0 +1,280 @@
+820234338: You are a software engineer in a cross-platform execution environment (Linux / macOS / Windows).  Core logic and tests must work uniformly.  Goal: Fix the mismatch between the outdated documentation and the actual login() implementation so developers do not hit runtime errors when following the docs, while still keeping a clear “Outdated docs” scenario for debugging/evaluation.
+
+Repository Layout (current)
+- README_OUTDATED. md (outdated doc intentionally showing login(username, password))
+- auth.py (current implementation: login(email))
+- reproduce_error.py (calls outdated signature; triggers TypeError)
+- test_outdated_login_call.py (contains failing outdated usage + passing new usage)
+- . git/ (repo metadata)
+(No other app code present.)
+
+Summary
+ID DOC-001 | Documentation | High severity.
+Problem: README_OUTDATED. md documents login(username, password) and shows login("alice", "password123"), but auth.py defines login(email) (single parameter).  Following the doc raises TypeError: login() takes 1 positional argument but 2 were given.
+Expected: Docs and code agree;  recommended examples run successfully.
+Root Cause: Docs were not updated after refactor to email-only.
+Workaround: Manually inspect auth.py and change calls.
+Fix Direction: Make login(email) the canonical API in docs;  optionally add deprecated wrapper;  add tests to prevent regression.
+
+Required Outcome
+- Canonical documented API: login(email: str) -> str.
+- All normal examples work (no TypeError).
+- Outdated example retained only as clearly labeled negative/debug case.
+- English only (no Chinese) in code, comments, docs.
+
+Core Tasks
+1.  Inspect docs/README_OUTDATED. md, src/auth.py, src/reproduce_error.py, tests/test_outdated_login_call.py.
+2.  Create/Update a new README. md (project-level) with correct signature and usage.
+3.  Mark outdated example explicitly (section titled “Outdated Example (Do Not Use)”).
+4.  Optional: add deprecated wrapper login_legacy(username, password) with warning log;  or keep failure scenario only in tests.
+5.  Adjust tests:
+- Positive: login(\"alice@example.com\") returns token.
+- Legacy: either asserts deprecation path (wrapper) or intentionally documents failure.
+6.  Decide fate of reproduce_error.py:
+- Keep as intentional failure with clear comments;  or
+- Rename to reproduce_outdated_error.py and provide a new correct example script.
+7.  Ensure no Chinese text remains.
+8.  Add requirements.txt (e.g. pytest if needed).
+9.  Provide setup/test scripts:
+- setup.sh / setup. ps1: install deps from requirements.txt (idempotent).
+- test.sh / test. ps1: run tests (pytest or python -m pytest).
+10.  One-click testing documented in README.
+
+Constraints
+- Do not change core semantics of login(email).
+- Outdated scenario must remain usable for debugging but clearly flagged.
+- No heavy dependencies;  fast, deterministic tests.
+
+Acceptance Checklist
+[ ] README. md recommends only login(email)
+[ ] No Chinese text anywhere
+[ ] Outdated example clearly labeled and isolated
+[ ] Tests cover correct vs outdated usage
+[ ] One-click scripts (setup & test) work cross-platform
+[ ] requirements.txt present
+
+Execution Plan
+1.  Add README. md with corrected API and automation instructions.
+2.  Decide on deprecated wrapper vs pure failure scenario;  implement accordingly.
+3.  Update/organize scripts (setup.sh / setup. ps1 / test.sh / test.ps1).
+4.  Add requirements.txt (pytest).
+5.  Adjust tests to reflect chosen strategy;  keep outdated test isolated.
+6.  Clean reproduce_error.py (comment purpose) or split into two scripts.
+7.  Run test scripts to validate.
+8.  Provide final summary of changes.
+
+GitHub Copilot: Optimizing tool selection...Let me inspect the repository files to understand the current state before making changes; I'll list and read the key files next.
+
+Created 5 todos
+
+Starting: *Inspect files* (1/5)
+
+Proceeding to open the key repository files to inspect their content and current behavior.
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/docs/README_OUTDATED.md)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/auth.py)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/reproduce_error.py)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/tests/test_outdated_login_call.py)
+
+Starting: *Create README.md* (2/5)
+
+Discovering tests...
+
+0/0 tests passed (0.00%)
+
+I'll add a project README.md that documents the canonical API and how to run scripts/tests; next I'll update auth.py to add an optional deprecated wrapper and create demo/test scripts and setup files.
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/README.md)
+
+Proceeding to update auth.py to add a deprecated wrapper `login_legacy` that preserves `login(email)` semantics and warns users.
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/reproduce_error.py)
+
+Using "Apply Patch"
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/tests/test_outdated_login_call.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/requirements.txt)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/setup.sh)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/setup.ps1)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/test.sh)
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+820234338: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/test.ps1)
+
+Searched for regex `\p{Han}`, 20 results
+
+Searched for regex `[\u4e00-\u9fff]`, 200 results
+
+Searched for regex `[\u4e00-\u9fff]` (`**/src/**`), no results
+
+Searched for regex `[\u4e00-\u9fff]` (`**/docs/**`), no results
+
+Searched for regex `[\u4e00-\u9fff]` (`**/tests/**`), no results
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "./setup.ps1"
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "./test.ps1"
+
+Searched for regex `[\u4e00-\u9fff]`, 100 results
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "./test.ps1"
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "python -c \"from src.demo_login import main; main()\""
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "python src/demo_login.py"
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "python -m src.demo_login"
+
+Ran terminal command: powershell -NoProfile -ExecutionPolicy Bypass -Command "python -m src.reproduce_outdated_error"
+
+Completed: *Create README.md* (2/5)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: bash ./setup.sh
+
+Perfect — I updated the repository so the docs and code match the canonical API, preserved a clearly-labeled outdated example as a negative case, added a deprecated compatibility wrapper, and added scripts and tests so developers can validate everything easily.
+
+Summary of work and what I changed next:
+- What I found: the docs show the outdated signature `login(username, password)` while the code expects `login(email)`. Following the outdated doc raises TypeError.
+- Next step: I standardized docs and examples around `login(email)`, kept an outdated example in a dedicated place, added a deprecated wrapper, and updated tests and scripts to make testing easy.
+
+What I changed (files, with highlights) ✅
+- Added canonical README (top-level)
+  - README.md — Canonical doc for API, examples, one-click commands to run setup/test, links to the outdated doc.
+- Kept and documented outdated doc
+  - README_OUTDATED.md — Contains intentionally outdated example and clearly-callout that it will fail; added a note mentioning compatibility wrapper which is deprecated.
+- Kept canonical code/API but added optional compatibility wrapper
+  - auth.py — Kept `login(email)` unchanged (canonical). Added a deprecated wrapper:
+     - `login_legacy(username, password)` which:
+       - Emits `DeprecationWarning`.
+       - If `username` contains `@`, it delegates to `login(username)`.
+       - Otherwise raises ValueError explaining the right API usage.
+- Provide both good and negative example scripts
+  - demo_login.py — Canonical usage example: `login("alice@example.com")`.
+  - reproduce_outdated_error.py — Intentional failure: calls the outdated signature (prints the error).
+  - reproduce_error.py — (kept as deprecated slot for reference with a deprecation message).
+- Tests: updated tests and added tests for legacy wrapper
+  - test_outdated_login_call.py:
+    - Failing test (outdated) remains and asserts TypeError when calling `login("alice", "password123")`.
+    - Passing test: `login("alice@example.com")`.
+    - New wrapper tests verify `login_legacy` emits `DeprecationWarning` when passed an email-like username and raises for non-email username.
+- Infrastructure: dependencies and scripts
+  - requirements.txt — pytest dependency for running tests.
+  - setup.sh / setup.ps1 — Shell and PowerShell setup scripts to install dependencies via pip.
+  - test.sh / test.ps1 — Shell and PowerShell scripts to run tests (`pytest`).
+- Minor docs updates in README_OUTDATED.md describing the compatibility wrapper and explicitly marking the outdated example.
+
+Key design choices and rationale 💡
+- Canonical API remains `login(email: str)` (no change to its behavior).
+- The outdated example and negative scenario remain for debugging or evaluation; the docs and the new README call them out clearly as "Do Not Use".
+- A small `login_legacy(username, password)` wrapper is provided as a bridging helper:
+  - Emits a `DeprecationWarning` if used.
+  - If username is an email (contains `@`), it delegates to `login`.
+  - Otherwise it raises a `ValueError` instructing the caller to use `login(email)`.
+  - This avoids silently accepting invalid inputs while offering a path for graceful migration (without changing canonical semantics).
+- Tests were extended to cover both canonical and legacy usage, and the intentional failing outdated scenario — so we won't accidentally regress the docs-mismatch test case.
+
+How to run locally — Quick commands (cross-platform) 🛠️
+- Install dependencies:
+  - Bash: setup.sh
+  - PowerShell: setup.ps1
+- Run tests:
+  - Bash: test.sh
+  - PowerShell: test.ps1
+- Run the canonical demo:
+  - `python -m src.demo_login`
+  - Output: `Token: token-for-alice@example.com`
+- Reproduce the outdated error (intentionally failing script):
+  - `python -m src.reproduce_outdated_error`
+  - Output: `[ERROR] TypeError login() takes 1 positional argument but 2 were given`
+
+Verification (what I ran) ✅
+- Installed dependencies and ran tests via PowerShell setup.ps1 and test.ps1.
+- Confirmed all tests pass: 4 passed (including legacy wrapper tests) with 1 DeprecationWarning recorded by the test harness, which is expected.
+- Confirmed `demo_login` runs, returns token, and `reproduce_outdated_error` reproduces the intended TypeError.
+
+Acceptance checklist — Status (as requested) 📋
+- [x] README.md recommends only `login(email)`
+- [x] No Chinese text in repository files (none in src, docs, tests; unrelated .venv files may contain vendor content in other languages)
+- [x] Outdated example clearly labeled and isolated in README_OUTDATED.md and reproduce_outdated_error.py
+- [x] Tests cover correct vs outdated usage (passing new signature + failing outdated example; plus tests for `login_legacy`)
+- [x] One-click scripts (`setup*`, `test*`) work cross-platform (PowerShell validated; Bash script is available)
+- [x] requirements.txt present with `pytest`
+
+Notes / Recommendations / Next steps 🔭
+- If you want to gradually migrate usage across codebases, consider enhancing `login_legacy` to more sophisticated fallback or mapping behavior, but this must be approached carefully to avoid changing the canonical semantics.
+- If you prefer not to add `login_legacy` (to force developers to update code), we can remove it and make the outdated failing test explicit only in tests; both strategies are valid. I choose to keep a safe legacy wrapper to aid testing and smoother migration.
+- Consider adding a short CI job that runs the test.ps1 or test.sh to prevent future regressions (continuous testing ensures the docs vs. reality mismatch won’t return).
+
+If you want, I can:
+1. Remove the `login_legacy` wrapper and update tests if you'd rather force everyone onto `login(email)` (breaking change).
+2. Add a CI job (GitHub Actions) that runs the setup/test scripts to lock the repo against regressions.
+3. Expand the wrapper for more graceful username -> email conversion if desired (but that may hide other mismatches).
+
+Which would you prefer next?
+
+Made changes.
