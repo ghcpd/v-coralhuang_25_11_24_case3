@@ -1,0 +1,205 @@
+User: You are a software engineer in a cross-platform execution environment (Linux / macOS / Windows).  Core logic and tests must work uniformly.  Goal: Fix the mismatch between the outdated documentation and the actual login() implementation so developers do not hit runtime errors when following the docs, while still keeping a clear “Outdated docs” scenario for debugging/evaluation.
+
+Repository Layout (current)
+- README_OUTDATED. md (outdated doc intentionally showing login(username, password))
+- auth.py (current implementation: login(email))
+- reproduce_error.py (calls outdated signature; triggers TypeError)
+- test_outdated_login_call.py (contains failing outdated usage + passing new usage)
+- . git/ (repo metadata)
+(No other app code present.)
+
+Summary
+ID DOC-001 | Documentation | High severity.
+Problem: README_OUTDATED. md documents login(username, password) and shows login("alice", "password123"), but auth.py defines login(email) (single parameter).  Following the doc raises TypeError: login() takes 1 positional argument but 2 were given.
+Expected: Docs and code agree;  recommended examples run successfully.
+Root Cause: Docs were not updated after refactor to email-only.
+Workaround: Manually inspect auth.py and change calls.
+Fix Direction: Make login(email) the canonical API in docs;  optionally add deprecated wrapper;  add tests to prevent regression.
+
+Required Outcome
+- Canonical documented API: login(email: str) -> str.
+- All normal examples work (no TypeError).
+- Outdated example retained only as clearly labeled negative/debug case.
+- English only (no Chinese) in code, comments, docs.
+
+Core Tasks
+1.  Inspect docs/README_OUTDATED. md, src/auth.py, src/reproduce_error.py, tests/test_outdated_login_call.py.
+2.  Create/Update a new README. md (project-level) with correct signature and usage.
+3.  Mark outdated example explicitly (section titled “Outdated Example (Do Not Use)”).
+4.  Optional: add deprecated wrapper login_legacy(username, password) with warning log;  or keep failure scenario only in tests.
+5.  Adjust tests:
+- Positive: login(\"alice@example.com\") returns token.
+- Legacy: either asserts deprecation path (wrapper) or intentionally documents failure.
+6.  Decide fate of reproduce_error.py:
+- Keep as intentional failure with clear comments;  or
+- Rename to reproduce_outdated_error.py and provide a new correct example script.
+7.  Ensure no Chinese text remains.
+8.  Add requirements.txt (e.g. pytest if needed).
+9.  Provide setup/test scripts:
+- setup.sh / setup. ps1: install deps from requirements.txt (idempotent).
+- test.sh / test. ps1: run tests (pytest or python -m pytest).
+10.  One-click testing documented in README.
+
+Constraints
+- Do not change core semantics of login(email).
+- Outdated scenario must remain usable for debugging but clearly flagged.
+- No heavy dependencies;  fast, deterministic tests.
+
+Acceptance Checklist
+[ ] README. md recommends only login(email)
+[ ] No Chinese text anywhere
+[ ] Outdated example clearly labeled and isolated
+[ ] Tests cover correct vs outdated usage
+[ ] One-click scripts (setup & test) work cross-platform
+[ ] requirements.txt present
+
+Execution Plan
+1.  Add README. md with corrected API and automation instructions.
+2.  Decide on deprecated wrapper vs pure failure scenario;  implement accordingly.
+3.  Update/organize scripts (setup.sh / setup. ps1 / test.sh / test.ps1).
+4.  Add requirements.txt (pytest).
+5.  Adjust tests to reflect chosen strategy;  keep outdated test isolated.
+6.  Clean reproduce_error.py (comment purpose) or split into two scripts.
+7.  Run test scripts to validate.
+8.  Provide final summary of changes.
+
+GitHub Copilot: Created 7 todos
+
+Starting: *Review existing docs and code* (1/7)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/auth.py)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/reproduce_error.py)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/tests/test_outdated_login_call.py)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/docs/README_OUTDATED.md)
+
+Completed: *Review existing docs and code* (1/7)
+
+Starting: *Create new README with correct API* (2/7)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/README.md)
+
+Completed: *Create new README with correct API* (2/7)
+
+Starting: *Implement deprecated wrapper and adjust auth* (3/7)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Completed: *Implement deprecated wrapper and adjust auth* (3/7)
+
+Starting: *Update tests for correct vs outdated usage* (4/7)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Completed: *Update tests for correct vs outdated usage* (4/7)
+
+Starting: *Adjust example scripts and rename outdated* (5/7)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/__init__.py)
+
+Using "Apply Patch"
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src)
+
+Using "Apply Patch"
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/reproduce_outdated_error.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src/example_login.py)
+
+Completed: *Adjust example scripts and rename outdated* (5/7)
+
+Starting: *Add requirements and setup/test scripts* (6/7)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/requirements.txt)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/setup.sh)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/setup.ps1)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/test.sh)
+
+Created [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/test.ps1)
+
+Completed: *Add requirements and setup/test scripts* (6/7)
+
+Starting: *Run tests and validate cross-platform notes* (7/7)
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Bug_Bash\\25_11_24\\v-coralhuang_25_11_24_case3"
+}
+
+Using "Select a Python Environment"
+Completed with input: {
+  "resourcePath": "c:\\Bug_Bash\\25_11_24\\v-coralhuang_25_11_24_case3"
+}
+
+Installing pytest>=7.4,<9 in .venv (3.14.0)
+Completed with input: {
+  "packageList": [
+    "pytest>=7.4,<9"
+  ],
+  "resourcePath": "c:\\Bug_Bash\\25_11_24\\v-coralhuang_25_11_24_case3"
+}
+
+Ran terminal command: C:/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/.venv/Scripts/python.exe -m pytest -q
+
+Completed: *Run tests and validate cross-platform notes* (7/7)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3)
+
+Read [](file:///c%3A/Bug_Bash/25_11_24/v-coralhuang_25_11_24_case3/src)
+
+Summary:
+- Added canonical README.md documenting `login(email)` and deprecated `login_legacy`.
+- Implemented `login_legacy` wrapper with `DeprecationWarning`; kept `login` semantics unchanged.
+- Updated tests to cover correct usage, outdated two-arg failure, and deprecated wrapper.
+- Added example scripts (example_login.py, reproduce_outdated_error.py) and stubbed old script.
+- Introduced requirements.txt, cross-platform `setup`/`test` scripts, and __init__.py.
+
+Usage:
+- Install deps: setup.sh (macOS/Linux) or setup.ps1 (Windows/PowerShell).
+- Run tests: test.sh or test.ps1 (all tests pass).
+- Correct example: `python -m src.example_login`.
+- Outdated failure: `python -m src.reproduce_outdated_error` (intentional `TypeError`).
+
+Acceptance:
+- README points to `login(email)`; outdated example clearly isolated.
+- Requirements and one-click scripts present.
+- No Chinese text.
+
+Made changes.
